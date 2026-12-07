@@ -8,12 +8,19 @@ const char* password = "YOUR_WIFI_PASSWORD";
 const char* serverHost = "YOUR_BACKEND_IP";
 const uint16_t serverPort = 8080;
 
+// Red LED on GPIO 32 (D32) for low-fuel alert
+const int RED_LED_PIN = 32;
+const float LOW_FUEL_THRESHOLD = 15.0;
+
 WiFiClient client;
 unsigned long lastSendTime = 0;
 const unsigned long sendIntervalMs = 2000;
 
 void setup() {
   Serial.begin(115200);
+  pinMode(RED_LED_PIN, OUTPUT);
+  digitalWrite(RED_LED_PIN, LOW);
+
   WiFi.begin(ssid, password);
 
   Serial.print("Connecting to Wi-Fi");
@@ -45,6 +52,9 @@ void loop() {
     float vibration = 0.5;
     float lat = 12.9716;
     float lng = 77.5946;
+
+    // Glow Red LED on D32 when fuel is low (alongside buzzer)
+    digitalWrite(RED_LED_PIN, (fuel < LOW_FUEL_THRESHOLD) ? HIGH : LOW);
 
     String payload = String("{\"temp\": ") + String(temp, 1) +
                      ", \"fuel\": " + String(fuel, 1) +

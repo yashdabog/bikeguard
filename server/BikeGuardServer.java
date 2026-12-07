@@ -70,8 +70,11 @@ public class BikeGuardServer {
         }
 
         try {
+            Boolean buzzer = extractBoolean(body, "buzzer");
             String fuelStatus = extractString(body, "fuel_status");
-            if (fuelStatus == null) {
+            if (Boolean.TRUE.equals(buzzer)) {
+                fuelStatus = "LOW";
+            } else if (fuelStatus == null) {
                 Double fuelNum = extractDouble(body, "fuel");
                 if (fuelNum != null) {
                     fuelStatus = fuelNum < 15.0 ? "LOW" : "NORMAL";
@@ -307,6 +310,14 @@ public class BikeGuardServer {
         Pattern p = Pattern.compile("\"" + Pattern.quote(key) + "\"\\s*:\\s*\"([^\"]*)\"");
         Matcher m = p.matcher(json);
         return m.find() ? m.group(1) : null;
+    }
+
+    private static Boolean extractBoolean(String json, String key) {
+        Pattern p = Pattern.compile("\"" + Pattern.quote(key) + "\"\\s*:\\s*(true|false|1|0|\"true\"|\"false\")", Pattern.CASE_INSENSITIVE);
+        Matcher m = p.matcher(json);
+        if (!m.find()) return null;
+        String val = m.group(1).replace("\"", "").toLowerCase();
+        return "true".equals(val) || "1".equals(val);
     }
 
     private static String escapeJson(String s) {
