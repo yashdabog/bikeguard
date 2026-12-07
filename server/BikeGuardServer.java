@@ -72,6 +72,10 @@ public class BikeGuardServer {
         try {
             Boolean buzzer = extractBoolean(body, "buzzer");
             String fuelStatus = extractString(body, "fuel_status");
+            if (fuelStatus == null) {
+                fuelStatus = extractString(body, "fuel");
+            }
+
             if (Boolean.TRUE.equals(buzzer)) {
                 fuelStatus = "LOW";
             } else if (fuelStatus == null) {
