@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BikeGuard AI - Smart Bike Telemetry</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -29,20 +29,12 @@
 
       <div id="fuelCard" class="card">
         <span class="card-title">FUEL LEVEL</span>
-        <div id="fuelValue" class="card-value fuel-color">-- %</div>
-        <div class="progress-track">
-          <div id="fuelBar" class="progress-fill" style="width: 0%"></div>
-        </div>
+        <div id="fuelValue" class="card-value fuel-color">NORMAL</div>
       </div>
 
       <div class="card">
         <span class="card-title">CURRENT DRAW</span>
         <div id="currentValue" class="card-value current-color">-- A</div>
-      </div>
-
-      <div class="card">
-        <span class="card-title">VIBRATION (MPU6050)</span>
-        <div id="vibrationValue" class="card-value vib-color">-- g</div>
       </div>
 
       <div class="card">
@@ -67,6 +59,6 @@
     </section>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

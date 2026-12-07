@@ -12,9 +12,7 @@ const tempCard = document.getElementById("tempCard");
 const fuelCard = document.getElementById("fuelCard");
 const tempValue = document.getElementById("tempValue");
 const fuelValue = document.getElementById("fuelValue");
-const fuelBar = document.getElementById("fuelBar");
 const currentValue = document.getElementById("currentValue");
-const vibrationValue = document.getElementById("vibrationValue");
 const gpsValue = document.getElementById("gpsValue");
 const mapsLink = document.getElementById("mapsLink");
 const systemLog = document.getElementById("systemLog");
@@ -33,14 +31,6 @@ const telemetryChart = new Chart(ctx, {
         data: [],
         borderColor: "#ff7043",
         backgroundColor: "rgba(255, 112, 67, 0.15)",
-        tension: 0.3,
-        pointRadius: 0
-      },
-      {
-        label: "Vibration (g)",
-        data: [],
-        borderColor: "#ba68c8",
-        backgroundColor: "rgba(186, 104, 200, 0.15)",
         tension: 0.3,
         pointRadius: 0
       }
@@ -82,24 +72,20 @@ function updateDashboard(data) {
   }
 
   // Fuel (Normal / Low only, blink red when low)
-  const fuelPct = Math.max(0, Math.min(100, data.fuel));
-  fuelBar.style.width = `${fuelPct}%`;
-  if (fuelPct < FUEL_THRESHOLD) {
+  const isLowFuel = typeof data.fuel === "boolean" ? data.fuel : Number(data.fuel) < FUEL_THRESHOLD;
+  if (isLowFuel) {
     fuelValue.textContent = "LOW";
     fuelValue.style.color = "#ff4d4d";
     fuelCard.classList.add("blink-red");
-    fuelBar.style.backgroundColor = "#ff4d4d";
     appendLog(`WARNING: Low Fuel Level!`);
   } else {
     fuelValue.textContent = "NORMAL";
     fuelValue.style.color = "#4fc3f7";
     fuelCard.classList.remove("blink-red");
-    fuelBar.style.backgroundColor = "#4fc3f7";
   }
 
-  // Current & Vibration
+  // Current
   currentValue.textContent = `${data.current.toFixed(2)} A`;
-  vibrationValue.textContent = `${data.vibration.toFixed(2)} g`;
 
   // GPS
   gpsValue.textContent = `${data.lat.toFixed(4)}, ${data.lng.toFixed(4)}`;
@@ -109,12 +95,10 @@ function updateDashboard(data) {
   sampleIndex++;
   telemetryChart.data.labels.push(sampleIndex);
   telemetryChart.data.datasets[0].data.push(data.temp);
-  telemetryChart.data.datasets[1].data.push(data.vibration);
 
   if (telemetryChart.data.labels.length > MAX_POINTS) {
     telemetryChart.data.labels.shift();
     telemetryChart.data.datasets[0].data.shift();
-    telemetryChart.data.datasets[1].data.shift();
   }
   telemetryChart.update();
 }
