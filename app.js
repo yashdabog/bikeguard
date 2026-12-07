@@ -81,16 +81,19 @@ function updateDashboard(data) {
     tempCard.classList.remove("alert-red");
   }
 
-  // Fuel
+  // Fuel (Normal / Low only, blink red when low)
   const fuelPct = Math.max(0, Math.min(100, data.fuel));
-  fuelValue.textContent = `${fuelPct.toFixed(1)} %`;
   fuelBar.style.width = `${fuelPct}%`;
   if (fuelPct < FUEL_THRESHOLD) {
-    fuelCard.classList.add("alert-orange");
-    fuelBar.style.backgroundColor = "#ff9800";
-    appendLog(`WARNING: Low Fuel Level (${fuelPct.toFixed(1)} % < ${FUEL_THRESHOLD} %)!`);
+    fuelValue.textContent = "LOW";
+    fuelValue.style.color = "#ff4d4d";
+    fuelCard.classList.add("blink-red");
+    fuelBar.style.backgroundColor = "#ff4d4d";
+    appendLog(`WARNING: Low Fuel Level!`);
   } else {
-    fuelCard.classList.remove("alert-orange");
+    fuelValue.textContent = "NORMAL";
+    fuelValue.style.color = "#4fc3f7";
+    fuelCard.classList.remove("blink-red");
     fuelBar.style.backgroundColor = "#4fc3f7";
   }
 
