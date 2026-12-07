@@ -100,6 +100,20 @@ body {
 
 .card.alert-red { border-color: var(--alert-red); }
 .card.alert-orange { border-color: var(--alert-orange); }
+.card.blink-red {
+  animation: blinkRed 0.9s infinite alternate;
+}
+
+@keyframes blinkRed {
+  from {
+    border-color: var(--alert-red);
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+  }
+  to {
+    border-color: var(--border-normal);
+    box-shadow: none;
+  }
+}
 
 .card-title {
   font-size: 0.72rem;
