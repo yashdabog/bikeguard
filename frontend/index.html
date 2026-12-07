@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikeGuard AI - Smart Bike Telemetry</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>BikeGuard AI</h1>
+        <p class="subtitle">ESP32 Predictive Maintenance Dashboard</p>
+      </div>
+      <div class="controls">
+        <span id="statusBadge" class="status disconnected">Disconnected</span>
+        <button id="simulateBtn" class="btn btn-primary">Simulate Data</button>
+        <button id="clearLogBtn" class="btn btn-secondary">Clear Log</button>
+      </div>
+    </header>
+
+    <section class="telemetry-grid">
+      <div id="tempCard" class="card">
+        <span class="card-title">ENGINE TEMP</span>
+        <div id="tempValue" class="card-value temp-color">-- °C</div>
+      </div>
+
+      <div id="fuelCard" class="card">
+        <span class="card-title">FUEL LEVEL</span>
+        <div id="fuelValue" class="card-value fuel-color">-- %</div>
+        <div class="progress-track">
+          <div id="fuelBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-title">CURRENT DRAW</span>
+        <div id="currentValue" class="card-value current-color">-- A</div>
+      </div>
+
+      <div class="card">
+        <span class="card-title">VIBRATION (MPU6050)</span>
+        <div id="vibrationValue" class="card-value vib-color">-- g</div>
+      </div>
+
+      <div class="card">
+        <span class="card-title">GPS LOCATION</span>
+        <div id="gpsValue" class="card-value gps-text">12.9716, 77.5946</div>
+        <a id="mapsLink" href="https://www.google.com/maps?q=12.9716,77.5946" target="_blank" rel="noopener" class="maps-link">
+          Open in Google Maps ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <h2>Live Edge AI Telemetry (Last 30 Samples)</h2>
+      <div class="chart-wrapper">
+        <canvas id="telemetryChart"></canvas>
+      </div>
+    </section>
+
+    <section class="log-section">
+      <span class="card-title">SYSTEM LOG</span>
+      <textarea id="systemLog" readonly rows="5"></textarea>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
