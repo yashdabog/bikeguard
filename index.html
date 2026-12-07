@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BikeGuard AI - Smart Bike Telemetry</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -12,11 +12,12 @@
     <header class="header">
       <div>
         <h1>BikeGuard AI</h1>
-        <p class="subtitle">ESP32 Predictive Maintenance Dashboard</p>
+        <p class="subtitle">ESP32 Predictive Maintenance Dashboard • <span id="lastUpdateText">Last update: --</span></p>
       </div>
       <div class="controls">
         <span id="statusBadge" class="status disconnected">Disconnected</span>
-        <button id="simulateBtn" class="btn btn-primary">Simulate Data</button>
+        <input id="apiUrlInput" type="url" class="api-input" placeholder="https://your-tunnel.trycloudflare.com" aria-label="Backend API URL" />
+        <button id="saveApiBtn" class="btn btn-primary">Connect</button>
         <button id="clearLogBtn" class="btn btn-secondary">Clear Log</button>
       </div>
     </header>
@@ -39,8 +40,9 @@
 
       <div class="card">
         <span class="card-title">GPS LOCATION</span>
-        <div id="gpsValue" class="card-value gps-text">12.9716, 77.5946</div>
-        <a id="mapsLink" href="https://www.google.com/maps?q=12.9716,77.5946" target="_blank" rel="noopener" class="maps-link">
+        <div id="gpsValue" class="card-value gps-text">-- , --</div>
+        <div id="gpsStatusText" class="gps-status">Status: --</div>
+        <a id="mapsLink" href="#" target="_blank" rel="noopener" class="maps-link">
           Open in Google Maps ↗
         </a>
       </div>
@@ -59,6 +61,6 @@
     </section>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
